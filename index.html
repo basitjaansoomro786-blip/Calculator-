@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Calculator Pro</title>
+
+  <!-- 1. Popunder Ad Script -->
+  <script src="https://pl30888866.effectivecpmnetwork.com/ac/7b/12/ac7b129ff54aa50cfc409c56ec1b8756.js"></script>
+
+  <!-- 2. Social Bar Ad Script -->
+  <script src="https://pl30888877.effectivecpmnetwork.com/12/68/fd/1268fd75a4f064bcfaae34f119d7e729.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .calculator {
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .display {
+      background: #1c1c1e;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: right;
+      flex: 0 0 28vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .previous-op {
+      color: #8e8e93;
+      font-size: 1.3rem;
+      min-height: 28px;
+      word-wrap: break-word;
+    }
+
+    .current-op {
+      color: #ffffff;
+      font-size: 3.2rem;
+      font-weight: 600;
+      word-wrap: break-word;
+    }
+
+    .buttons {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: none;
+      outline: none;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #2c2c2e;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active {
+      transform: scale(0.94);
+      opacity: 0.8;
+    }
+
+    .btn-op {
+      background: #ff9f0a;
+      color: #ffffff;
+    }
+
+    .btn-func {
+      background: #a5a5a5;
+      color: #000000;
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display">
+      <div class="previous-op" id="previous"></div>
+      <div class="current-op" id="current">0</div>
+    </div>
+    <div class="buttons">
+      <button class="btn-func" onclick="clearDisplay()">C</button>
+      <button class="btn-func" onclick="deleteChar()">⌫</button>
+      <button class="btn-func" onclick="appendOp('%')">%</button>
+      <button class="btn-op" onclick="appendOp('÷')">÷</button>
+
+      <button onclick="appendNum('7')">7</button>
+      <button onclick="appendNum('8')">8</button>
+      <button onclick="appendNum('9')">9</button>
+      <button class="btn-op" onclick="appendOp('×')">×</button>
+
+      <button onclick="appendNum('4')">4</button>
+      <button onclick="appendNum('5')">5</button>
+      <button onclick="appendNum('6')">6</button>
+      <button class="btn-op" onclick="appendOp('-')">-</button>
+
+      <button onclick="appendNum('1')">1</button>
+      <button onclick="appendNum('2')">2</button>
+      <button onclick="appendNum('3')">3</button>
+      <button class="btn-op" onclick="appendOp('+')">+</button>
+
+      <button class="btn-zero" onclick="appendNum('0')">0</button>
+      <button onclick="appendNum('.')">.</button>
+      <button class="btn-op" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let currentInput = '0';
+    let previousInput = '';
+    let shouldResetDisplay = false;
+
+    // Smart Link Configuration
+    const smartLinkUrl = "https://www.effectivecpmnetwork.com/gc55x7zr?key=bc350fab9e7ce8164f86d39f9c39baa2";
+
+    const currentDisplay = document.getElementById('current');
+    const previousDisplay = document.getElementById('previous');
+
+    function updateDisplay() {
+      currentDisplay.innerText = currentInput;
+      previousDisplay.innerText = previousInput;
+    }
+
+    function appendNum(num) {
+      if (currentInput === '0' || shouldResetDisplay) {
+        currentInput = num;
+        shouldResetDisplay = false;
+      } else {
+        if (num === '.' && currentInput.includes('.')) return;
+        currentInput += num;
+      }
+      updateDisplay();
+    }
+
+    function appendOp(op) {
+      if (shouldResetDisplay) shouldResetDisplay = false;
+      const lastChar = currentInput.slice(-1);
+      if (['+', '-', '×', '÷', '%'].includes(lastChar)) {
+        currentInput = currentInput.slice(0, -1) + op;
+      } else {
+        currentInput += op;
+      }
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      currentInput = '0';
+      previousInput = '';
+      updateDisplay();
+    }
+
+    function deleteChar() {
+      if (shouldResetDisplay) return;
+      if (currentInput.length === 1 || (currentInput.length === 2 && currentInput.startsWith('-'))) {
+        currentInput = '0';
+      } else {
+        currentInput = currentInput.slice(0, -1);
+      }
+      updateDisplay();
+    }
+
+    function calculate() {
+      // 3. Smart Link Trigger on Calculation
+      try {
+        window.open(smartLinkUrl, '_blank');
+      } catch (e) {
+        console.log(e);
+      }
+
+      try {
+        let expression = currentInput.replace(/×/g, '*').replace(/÷/g, '/');
+        let result = eval(expression);
+
+        if (result === Infinity || isNaN(result)) {
+          currentInput = 'Error';
+        } else {
+          previousInput = currentInput + ' =';
+          currentInput = String(Number(result.toFixed(8)));
+        }
+      } catch (e) {
+        currentInput = 'Error';
+      }
+      shouldResetDisplay = true;
+      updateDisplay();
+    }
+  </script>
+
+</body>
+</html>
